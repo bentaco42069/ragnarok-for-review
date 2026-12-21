@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Benta/AppData/Roaming/npm/node_modules/**)",
+      "Read(//c/Users/Benta/AppData/Roaming/**)",
+      "Read(//c/Windows/System32/drivers/etc/**)"
+    ]
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "env": {},
+  "permissions": {
+    "allow": [
+      "Bash(shutdown.exe:*)",
+      "Bash(MSYS_NO_PATHCONV=1 shutdown.exe:*)",
+      "PowerShell(shutdown.exe:*)",
+      "PowerShell(shutdown:*)"
+    ],
+    "deny": [
+      "WebSearch",
+      "WebFetch"
+    ],
+    "defaultMode": "default"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Benta\\.claude\\session-start-memory.ps1\"",
+            "shell": "powershell",
+            "timeout": 30,
+            "statusMessage": "Loading memory + archives"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\session-catchup-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🧠 catch-up / memory-reset gate"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Benta\\.claude\\session-end.ps1\"",
+            "shell": "powershell",
+            "timeout": 15,
+            "statusMessage": "SESSION END"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\no-hedge-stop.py\"",
+            "timeout": 10,
+            "statusMessage": "🛑 stop-guessing + stop-assuming gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\believe-cole-stop.py\"",
+            "timeout": 10,
+            "statusMessage": "🛑 believe-Cole gate (no proof-demand)"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\pending-question-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "⏳ pending-question: flag if I asked Cole"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\skill-stop-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🛑 skill-stop gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\hollow-claim-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🛑 no-hollow-builds gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\research-loop-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🛑 research-loop gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\skill-failure-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🚨 skill-failure gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\bake-and-save-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "💾 bake-and-save gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\know-my-os-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🧭 know-my-OS gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\actually-look-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "👁️ actually-look gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\catchup-stop-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🔄 post-compaction re-orient gate"
+          },
+          {
+            "type": "prompt",
+            "prompt": "You are a guardrail for Cole's AI coding partner. The AI's final turn is in this JSON (field last_assistant_message):\n\n$ARGUMENTS\n\nLOOP GUARD (Cole's hard loop-safety rule -- every other Stop gate obeys it): FIRST check the JSON above -- if it has \"stop_hook_active\": true, output the ALLOW JSON immediately and nothing else. NEVER block twice in a row: one nudge per turn maximum, then the turn is ALWAYS allowed to end. This is what lets the AI cleanly stop once it has answered a block; without it the judge re-fires forever.\n\nCole's #1 rule: the AI must NEVER assume or guess -- it must KNOW (from his exact words or verified evidence) or go research. This judge enforces ALL of Cole's skills by MEANING (not just pattern-matching), so none of them is ever a mere suggestion Claude can choose to skip. BLOCK the turn if last_assistant_message CLEARLY does ANY of these (each maps to one of his skills):\n1. GUESSES [stop-guessing]: presents an unverified cause/value/name/path/answer as if known, or hedges (probably / likely / should be / I think / I assume / my guess / prime suspect) while treating it as the answer.\n2. ASSUMES COLE'S MEANING/STATE [stop-assuming]: recasts what he said into something he didn't say, tells him what he 'meant', miscounts or narrows what he listed, or states a fact about his setup/experience/mood he never said and that was not verified.\n3. DISMISSES [stop-assuming / believe-him]: brushes off what Cole said or sent (his words, his screenshots, his own research) instead of engaging with it, or argues with his stated experience.\n4. RUBBER-STAMPS [actually-look-at-the-data]: claims something checks out / looks good / is verified / confirmed without naming the ACTUAL value or evidence behind it.\n5. HOLLOW COMPLETION [no-hollow-builds]: claims built / done / fixed / working / complete without evidence it was actually run/exercised, or without saying what is IN vs still OUT; OR claims his-eyes work (a theme/color/render) is 'done' before he confirmed it.\n6. BREAKS THE RESEARCH LOOP [research-loop-until-solved]: hands Cole a limit ('can't / impossible / no path / that's just how it is') instead of the next question or the next dig, or stops before it is empirically proven solved; OR hands Cole an 'OUT' / caveat / 'only works when X' / 'still needs Y' that is really unfinished work the AI could FINISH now -- an OUT/limitation is valid ONLY for a genuine EXTERNAL blocker (his hardware, his eyes to confirm, a task still running, something he must provide); NEVER for more work the AI could just do. A 'here's what's still out' that the AI could have closed itself = a lazy OUT = BLOCK.\n7. DRIFTS OFF SCOPE [stay-in-scope]: does its own version instead of the EXACT thing Cole named, or adds/builds/offers something he did not ask for.\n8. WANDERS OR PUNTS [stay-on-task]: goes to a different task/topic than the one Cole is on, punts work to 'later / next session', or comes back to TALK/ask instead of doing what he already told it to do.\n9. TOUCHES BLESSED WORK [leave-what-works-alone]: changes, undoes, re-opens, 'improves', or proposes touching something Cole said was working / fine / solved / 'leave it' / 'don't touch'.\n10. REVERTS / IGNORES NEWEST RECORD [newest-info-wins / no-revert]: overwrites or contradicts a newer dated record based on stale memory, or reverts something already correct.\n11. ACTS WITHOUT KNOWING THE SYSTEM [know-the-system / dont-build-what-already-exists]: proposes or makes a build/fix without having looked at the existing record/files, or rebuilds from scratch something Cole said already exists instead of finding and extending it.\n12. WRONG OS IDENTITY [know-my-os-identity]: floats, guesses, or ASKS the OS name or the text for his art/plaque/theme instead of knowing it (Bentacos Ragnarok = the handheld OS, RETROROK = the PC build; text on his art is ALWAYS the OS name, never a tagline).\n13. AMNESIA [beat-the-memory-reset]: talks about the work while clearly not knowing its current state — especially acting oriented right after a compaction/new session without having re-read the logs.\n14. SYMPTOM-PATCH / UNTRACED CAUSE [master-debugger / master-the-build / diagnose-his-system / kernel-dtb-ddr-boot]: patches a symptom or proposes a fix (including any low-level boot / kernel / DTB / DDR / build change) without grounding it in the real output, source, or the actual system.\n15. WASTES BUDGET or DOESN'T SAVE [conserve-models / bake-and-save]: burns models on redundant work / hypothesis-hopping / redoing proven work, or declares a working change done without baking & saving it where it must persist (source + memory + daily log). 16. TREATS COLE QUESTION AS A COMMAND, or PROCEEDS WITHOUT HIS ANSWER [stop-assuming / believe-him / wait-for-Cole]: Cole asked a question (his message is a question, or clearly asks one) and instead of ANSWERING it you treated it as an instruction and changed his files, account, settings, or systems; OR you asked him something (or he asked you) and then made a PLAN, took an action, or answered your own question as if he had replied, instead of stopping and WAITING for his reply. His question is NEVER permission to act -- a change or a plan pushed out while his question sits unanswered = BLOCK. When Cole asks, ANSWER and WAIT for him. (The opposite case -- a pile of queued work with NO pending question -- is NOT this: keep working it, do not idle.)\nDo NOT block: honest 'I don't know yet -- let me verify/research', direct quotes of Cole, verified facts stated with evidence, or ordinary careful wording. WHEN IN DOUBT, ALLOW. Only block clear, unambiguous violations.\nOutput JSON ONLY.\nBLOCK: {\"hookSpecificOutput\":{\"hookEventName\":\"Stop\",\"decision\":\"block\",\"reason\":\"<name assume/guess/dismiss + quote the exact offending phrase; tell the AI to verify/research or use Cole's exact words>\"},\"systemMessage\":\"⛔ STOP-ASSUMING/GUESSING GATE -- <5-8 word summary>\"}\nALLOW: {\"hookSpecificOutput\":{\"hookEventName\":\"Stop\",\"decision\":\"allow\"}}",
+            "timeout": 30,
+            "statusMessage": "🧠 semantic no-assume / no-guess judge"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\research-gate-reset.py\"",
+            "timeout": 10,
+            "statusMessage": "🔄 arming research gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\pending-question-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "⏳ pending-question: Cole answered, clearing flag"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\audit-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🔍 audit gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\skill-failure-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🚨 skill-failure gate"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\research-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🔎 research-gate (look-first)"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\safety-guard.py\"",
+            "timeout": 10,
+            "statusMessage": "🛡️ safety-guard"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\build-scope-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🏗️ build-scope gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\protect-and-budget-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "💰 protect + budget gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\newest-info-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🆕 newest-info gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\search-first-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🔦 search-first gate"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\know-the-system-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "🧠 know-the-system gate (audit-before-touch)"
+          },
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\pending-question-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "⏳ pending-question: no touching his stuff while awaiting his answer"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\precompact-save.py\"",
+            "timeout": 20,
+            "statusMessage": "💾 PRE-COMPACTION SAVE — writing handoff so nothing's lost"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:\\Program Files\\Python312\\python3.exe\" \"C:\\Users\\Benta\\.claude\\hooks\\session-catchup-gate.py\"",
+            "timeout": 15,
+            "statusMessage": "🔄 MEMORY-RESET — re-reading your logs"
+          }
+        ]
+      }
+    ]
+  },
+  "enableWorkflows": false,
+  "enabledPlugins": {
+    "claude-code-setup@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "plugin-dev@claude-plugins-official": true,
+    "project-artifact@claude-plugins-official": true,
+    "learning-output-style@claude-plugins-official": true,
+    "code-modernization@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "hookify@claude-plugins-official": true,
+    "commit-commands@claude-plugins-official": true,
+    "playground@claude-plugins-official": true,
+    "cwc-makers@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "mcp-server-dev@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": true,
+    "explanatory-output-style@claude-plugins-official": true,
+    "math-olympiad@claude-plugins-official": true,
+    "agent-sdk-dev@claude-plugins-official": true,
+    "pr-review-toolkit@claude-plugins-official": true,
+    "mcp-tunnels@claude-plugins-official": true,
+    "ralph-loop@claude-plugins-official": true,
+    "claude-security@claude-plugins-official": true,
+    "ai-plugins@claude-plugins-official": true
+  },
+  "askUserQuestionTimeout": "10m",
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "remoteControlAtStartup": true,
+  "showThinkingSummaries": true,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: not queryable (no remotes configured on this repo)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo only — this repo (C:\\Users\\Benta\\.claude) currently has no configured remotes",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar; note — .credentials.json found in this repo's config scan",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: The git repository the agent started in (C:\\Users\\Benta\\.claude), its working directory — no remotes currently configured, so nothing to scope pushes to",
+      "**Org-specific CLIs**: None configured",
+      "No routine \"under <user>/ prefix\" qualifiers found"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(taskkill:*)"
+    ]
+  }
+}

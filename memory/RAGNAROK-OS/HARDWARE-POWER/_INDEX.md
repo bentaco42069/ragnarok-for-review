@@ -1,0 +1,21 @@
+# RAGNAROK-OS/HARDWARE-POWER
+
+## Files (18)
+- **[bentaco-bt-mouse-controller-feedback.md](bentaco-bt-mouse-controller-feedback.md)** — Cole's BT mouse stutters/'feedbacks' whenever his DualSense is connected — both share ONE MediaTek MT7925 BT radio and the pad's high-rate packets sta
+- **[ragnarok-0804-power-drain-measured.md](ragnarok-0804-power-drain-measured.md)** — 8/4 MEASURED on hardware (.70 test device) the real screen-off/idle power drain breakdown — overturns Google's AND my own theories. The drain is RK915
+- **[ragnarok-47-ssh-wifi-selfheal-fix.md](ragnarok-47-ssh-wifi-selfheal-fix.md)** — ⛔ SETTLED — DO NOT RELITIGATE. Stock 4.7 has NO SSH (no menu toggle, no config, OEM SSH-start commented out). SSH on the RG43V comes ONLY from the Rag
+- **[ragnarok-bt-charge-typec-husb311-diff.md](ragnarok-bt-charge-typec-husb311-diff.md)** — WHY the RG52 Mini does BT-dongle + charge together and the RG43V can't — the Mini's DTS wires a USB-C controller (HUSB311 TCPC) + usb-role-switch + US
+- **[ragnarok-bt-controller-persistent-mapping.md](ragnarok-bt-controller-persistent-mapping.md)** — Requirement (Cole 8/7): when a BLUETOOTH controller is paired/set up, his hotkeys + control mappings must be PERSISTENT and IDENTICAL to the handheld'
+- **[ragnarok-bt-rk915-no-internal-radio.md](ragnarok-bt-rk915-no-internal-radio.md)** — DEFINITIVE (proven 7/31 by dissecting upstream's OWN working image): Cole's RG43V is the rk915 hardware variant = WiFi-ONLY silicon with NO internal B
+- **[ragnarok-charge-led-red-dot.md](ragnarok-charge-led-red-dot.md)** — HARD REQ (Cole, stated repeatedly): the RED charge LED must light ANY time the device is charging — ON or OFF — exactly like the stock OS did. Current
+- **[ragnarok-freesync-vrr-hdmi.md](ragnarok-freesync-vrr-hdmi.md)** — 8/9: adding AMD FreeSync / VRR over HDMI to the RG43V (RK3562) so it's the FIRST handheld OS with VRR to a TV. Cole's idea, he was RIGHT: the VOP2 dis
+- **[ragnarok-hdmi-out-rk628-and-content-type.md](ragnarok-hdmi-out-rk628-and-content-type.md)** — 8/9 kernel/DTB dig (Cole pushed for it): the RG43x/Mini boards DO have HDMI video-out — via an RK628 bridge chip (SoC parallel RGB666 -> RK628 -> HDMI
+- **[ragnarok-max-clocks-2592-4266.md](ragnarok-max-clocks-2592-4266.md)** — HIS max numbers as of 7/21: CPU rungs to 2592 (rail max 1.350V), RAM 4266 MT/s, GPU 1100 already at its rail ceiling. Why 2500 was never reachable.
+- **[ragnarok-otg-aca-software-path.md](ragnarok-otg-aca-software-path.md)** — 8/6 RE-CHECKED on live device: BT dongle + charging AT ONCE is NOT 'hardware-bound, no fix'. There IS a software path = kernel patch (suppress RK817 b
+- **[ragnarok-otg-charge-while-host-ROOTCAUSE.md](ragnarok-otg-charge-while-host-ROOTCAUSE.md)** — 8/1 4am — the REAL, code-level root cause of why the OTG Y-splitter won't charge-while-hosting on the RG43V, plus the diff proving it's NOT a DTB fix.
+- **[ragnarok-power-charge-BROKEN.md](ragnarok-power-charge-BROKEN.md)** — ⛔ NOT FIXED (hardware-tested 2026-07-27/28): charge-while-off, drain-while-off, auto-power-on & suspend-on-charger are ALL broken on the RG43V despite
+- **[ragnarok-power-suspend-rework.md](ragnarok-power-suspend-rework.md)** — Suspend RIPPED OUT (he hates it — kills WiFi/downloads). Power button: tap=screen-off (system stays UP), hold=off. FixShutdown fix already auto-runs; 
+- **[ragnarok-ram-1gb-4gb-zram.md](ragnarok-ram-1gb-4gb-zram.md)** — HARD FACT: RG43V is 1GB physical RAM + 4GB ZRAM. NOT a 4GB RAM board. The honest-RAM line reads 1024 MB RAM first, then 4096 MB ZRAM.
+- **[ragnarok-screensaver-charges-while-off.md](ragnarok-screensaver-charges-while-off.md)** — 8/4 Cole found a screensaver/sleep mode that blanks the screen but keeps the unit ON and CHARGING (buttons dead until power button; reports 'suspend';
+- **[ragnarok-wifi-connect-heal.md](ragnarok-wifi-connect-heal.md)** — WiFi flapping / 4-reboots ROOT CAUSE (8/2): heal scripts hardcoded wlan0, but RK915 re-registers as wlanN (N CLIMBS every reload → wlan10) → heal neve
+- **[ragnarok-wifi-heal-v6-watchdog.md](ragnarok-wifi-heal-v6-watchdog.md)** — WiFi-on-boot fix v6 (8/3) — data-driven from wifi-heal.log. Fixes the \"wlan0 up but no IP → 5 useless gentles → GAVE UP\" failure by escalating to a 

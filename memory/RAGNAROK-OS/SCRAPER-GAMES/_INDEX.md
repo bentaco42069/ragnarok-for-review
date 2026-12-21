@@ -1,0 +1,26 @@
+# RAGNAROK-OS/SCRAPER-GAMES
+
+> ⭐🌐 **UNIVERSAL GAME-COUNT + FIND-ANYWHERE (Cole 8/31 — applies to the handheld too, incl. R36/R40XX/RG43V):** real library = **~40,822** (his eyes; NOT 39k/38k) · TWO folders = the deliberate "find-anywhere" proof · the ~14k strangle + count-jump = drive-readiness race (fix = the wait-drives gate). Canonical record → [[bentaco-pc-cole-wants-game-copies-in-folders]] + Bible §0. Don't cite 29k/14k as his total.
+
+## Files (21)
+- **[gamecard-bios-state.md](gamecard-bios-state.md)** — His 512GB SanDisk Extreme game card (drive E), which systems have games, and the trimmed BIOS state
+- **[ragnarok-0803-deploy-scrape-to-card.md](ragnarok-0803-deploy-scrape-to-card.md)** — How to deploy PC-scraped art onto the GAME CARD (E:) so it shows on the handheld. Genesis done as the blueprint 8/3: US-box see-through mixes + descri
+- **[ragnarok-0803-pc-dedup-skyscraper.md](ragnarok-0803-pc-dedup-skyscraper.md)** — PC-side (F:\\roms) work 8/3: Skyscraper BUILT on the PC in WSL + master ROM library DEDUPED. Skyscraper v3.20.2 at /usr/local/bin, ~/.skyscraper has C
+- **[ragnarok-0803-screenscraper-WORKING-6threads.md](ragnarok-0803-screenscraper-WORKING-6threads.md)** — RESOLVED 8/3: PC Skyscraper ScreenScraper login FINALLY WORKS at 6 threads. The working account is [REMOVED] (NO dashes/space) — the OLD RAGNARO
+- **[ragnarok-0803-screenscraper-paywall-and-scrape-progress.md](ragnarok-0803-screenscraper-paywall-and-scrape-progress.md)** — ScreenScraper creds are CORRECT — API threads are pay-gated (Cole's finding); + non-modal scrape w/ animated live-progress bar deployed
+- **[ragnarok-0803-skyscraper-is-the-scraper.md](ragnarok-0803-skyscraper-is-the-scraper.md)** — THE scraper answer Cole wanted all along: Skyscraper is ALREADY built into the OS (/usr/local/bin/Skyscraper). It composites the see-through Genesis-s
+- **[ragnarok-0803-version-scraper-work.md](ragnarok-0803-version-scraper-work.md)** — 2026-08-03 marathon (after the brick recovery): version footer put on EVERY menu window + Norse shrunk to match English (Cole-confirmed), the REAL scr
+- **[ragnarok-bios-6systems-fix.md](ragnarok-bios-6systems-fix.md)** — 8/4: fixed the 6 systems failing the Missing BIOS Check (Dreamcast, Neo Geo, Neo Geo CD, Nintendo DS, Saturn, Sega CD). The check = ragnarok-systems e
+- **[ragnarok-busybox-pgrep-x-broken.md](ragnarok-busybox-pgrep-x-broken.md)** — On the RG43V device, `pgrep -x Skyscraper` returns EMPTY even while it's running — use `pgrep Skyscraper` (no -x)
+- **[ragnarok-card-art-fill-state.md](ragnarok-card-art-fill-state.md)** — 8/5 night — filling box art on the GAME CARD (brownish 512GB, drive E:), NOT the master. KEY: card's game collection differs from F:\\roms master for 
+- **[ragnarok-card-art-transfer-state.md](ragnarok-card-art-transfer-state.md)** — The card box-art job is a TRANSFER of already-scraped master art (E:\\roms\\<Sys>\\media\\screenshots) onto the game card (D:\\<sys>\\media\\images), 
+- **[ragnarok-card-system-truncated.md](ragnarok-card-system-truncated.md)** — The RAGNAROK card's SYSTEM was TRUNCATED (143MB vs the real 2.05GB) = a failed prior write = won't boot. How to deliver it correctly (extract from tar
+- **[ragnarok-dreamcast-gdi-audio.md](ragnarok-dreamcast-gdi-audio.md)** — Crazy Taxi 1/2 and Giga Wing 1/2 on Dreamcast: the .chd versions LOSE the CDDA music tracks. Use the GDI dumps (with .raw audio tracks) instead. He as
+- **[ragnarok-game-downloaders.md](ragnarok-game-downloaders.md)** — The TWO in-OS game-download features + their 8/6 state. (1) Archive Downloader (archive.org button) = REWRITTEN + baked (size-cap kills the GB romset 
+- **[ragnarok-game-transfer-and-store.md](ragnarok-game-transfer-and-store.md)** — How Cole gets games onto the handheld: LIVE Samba drop-share + auto-sorter (working 2026-07-29). Archive Downloader = messy. RGE box = the Batocera Co
+- **[ragnarok-gamelist-highlighter-darkness3.md](ragnarok-gamelist-highlighter-darkness3.md)** — APPROVED 8/1: the game-list highlighter = the selected WORD only (NO bar), colored deep bronze-gold 9C6B10 (darkness 3). He hated the bar. Works in ga
+- **[ragnarok-retroachievements-ready.md](ragnarok-retroachievements-ready.md)** — Achievements are set up and shipping — only his username and password are missing
+- **[ragnarok-romfolder-button.md](ragnarok-romfolder-button.md)** — DONE 2026-07-19: the Tools buttons that set up a game card — 'Install ROM Directories and BIOS' (non-destructive) + 'Format Game Card' (wipes a blank 
+- **[ragnarok-scraper-match-my-art-button.md](ragnarok-scraper-match-my-art-button.md)** — Cole's 8/5 scraper feature idea (he LIKES it): keep ALL Skyscraper customization, but ADD a one-button preset that scrapes his exact see-through Genes
+- **[ragnarok-scraper-screenscraper-baked.md](ragnarok-scraper-screenscraper-baked.md)** — How the ScreenScraper box-art scraper was made to work in Ragnarok with NO per-user account: the dev key is a build-time compile define, extracted fro
+- **[ragnarok-screenscraper-creds-current.md](ragnarok-screenscraper-creds-current.md)** — For Skyscraper SCRAPING use [REMOVED]:[REMOVED] — his contributor account, authenticates with 6 threads (VERIFIED 8/6). [REMOVED] is

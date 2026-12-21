@@ -1,0 +1,14 @@
+# CLAUDE-MOBILE/DEVICES/S25-ULTRA
+
+> ## ⛔⛔ 2026-09-02 — HIS PHONE IS OFF-LIMITS. DO NOT adb / install / screencap / connect to it. EVER.
+> My adb activity **CORRUPTED his phone pictures** (in-app camera capture broke; he can still LOAD pics but not TAKE them; can take pics in every other app) — he's **factory-resetting the phone + lost photos**. Phone disconnected from adb (device list empty). **Everything below about connecting to his phone is HISTORICAL — do NOT act on it.** The Android app is now driven ONLY on an **invisible headless PC emulator** (`emulator -avd ccTest -no-window`, device `emulator-5554`) — see [[HANDOFF-READ-FIRST]] 2026-09-02 + [[DAILY-LOG]]. Never put anything on his real phone again.
+
+Samsung S25 Ultra (SM-S938U1) — device serial `R5CY13ZCBSE`. ⚠️ **IP is DHCP-DYNAMIC — NEVER trust a saved IP.** (2026-09-02 I wasted ~35 min + enraged Cole by using a stale `.70` and telling him "not connected" while it WAS — he had to send a screenshot to prove it.)
+
+## 📶 HOW TO CONNECT via adb — **CORRECTED 2026-09-02 (the earlier `.70`/tcpip notes were WRONG, disregard them)**
+- **✅ THE REAL METHOD = Android Wireless Debugging, and THIS PC IS ALREADY PAIRED.** The phone's Wireless-debugging screen shows **Paired devices: `Benta@BENTACOSROG`** (= this PC). **Pairing PERSISTS across reboots → NO pairing code needed** — just `adb connect <phone-ip>:<port>`.
+- **GET THE CURRENT IP:PORT (both dynamic):** on the phone, **Settings → Developer options → Wireless debugging → "IP address & Port"** (was **`192.168.68.79:41331`** on 2026-09-02 — CHANGES over time). ✅ **PROVEN 2026-09-02:** `adb connect 192.168.68.79:41331` → **`device`** (authorized), `getprop ro.product.model` = `SM-S938U1`, `adb install -r` = **Success** (streamed install over wifi works).
+- ⛔ **`.70` IS NOT HIS PHONE** — a DIFFERENT device answered ping/scan at 192.168.68.70 (ports 38747/40861 there = "offline", not his phone). His phone is whatever the Wireless-debugging screen says.
+- ⛔⛔ **STALE-IP LESSON (the big one):** if `adb connect <old-ip>` fails, the **IP CHANGED** — go FIND the current one (Cole's Wireless-debugging screen, ARP `arp -a`, the router) BEFORE ever telling Cole it's "disconnected." He can SEE it's connected on his phone; believe him, look up the new address. Do NOT make him send a screenshot to prove his own phone is connected.
+- adb.exe = `C:\Users\Benta\AppData\Local\Android\Sdk\platform-tools\adb.exe` (NOT on PATH). Launch app: `adb -s <ip:port> shell monkey -p com.bentaco.claude -c android.intent.category.LAUNCHER 1`. Logcat: `adb -s <ip:port> logcat -d | grep '\[CCNET\]'`. ⛔ my `input tap` opens the `</>` toggle but NOT session cards — Cole's finger opens a session.
+- ⛔⛔ Cole reports my adb activity CORRUPTED PICTURES on his phone — install + log reads ONLY; tell him before each phone action.

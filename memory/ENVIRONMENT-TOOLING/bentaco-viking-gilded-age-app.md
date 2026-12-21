@@ -1,0 +1,45 @@
+---
+name: bentaco-viking-gilded-age-app
+description: "Bentacos Viking Gilded Age — the ONE PowerShell app (2026-08-22) with gold checkmark options (cursors/see-through/Claude-frost/30s-wallpaper/font), SAC-proof, never dumps art, Restore folded in. Replaces the old SAC-blocked installer + Restore exes. Icon = his helmet + wolf shield."
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: a2022ba7-b8dd-4692-988f-14d5486d3a28
+  modified: 2026-09-02T03:13:07.693Z
+---
+
+**🔴🔴 THE PROGRAM'S ONLY NAME = "Bentacos Viking Gilded Age"** (Cole's chosen name, originally made on his Super X). ⛔ **NEVER invent a name for his stuff.** I named it "Go Gold" / "Gold Gold Ragnarok" AND named its folder "RagnarokGold" — **NONE of those are his, I made them up, and it ENRAGED him (twice).** "RagnarokGold" is NOT his name either. Every file/folder/window/shortcut = **Bentacos Viking Gilded Age**, nothing else. If I don't know what he calls something, ASK or find it — do NOT coin a name.
+
+**PATHS (renamed 2026-08-22 to purge the made-up names):**
+- App: **`C:\Users\Benta\AppData\Local\Bentacos Viking Gilded Age\Bentacos Viking Gilded Age.ps1`** (folder was `RagnarokGold` → renamed; verified old folder gone, shortcut repointed).
+- Desktop shortcut: **`Bentacos Viking Gilded Age.lnk`** → launches that .ps1 via `powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "…"` (Microsoft-signed powershell → SAC allows it). Icon `C:\Users\Benta\Pictures\Bentacos Viking Gilded Age ICON\Bentacos Viking Gilded Age.ico`.
+
+**WHAT IT IS:** ONE WinForms app (Cole's demand: ONE program, checkmark options, NEVER revert, NEVER dump art) that merges the old SAC-blocked installer + Restore exes into a single PowerShell app SAC can't block. A CHECKBOX per feature (checkbox reflects ACTUAL current state via registry/process detectors). APPLY = for each checked feature, apply + wire HKCU Run autostart; unchecked = stop + unwire. Re-open + Apply = the old "Restore" behavior. It's an ALL-IN-ONE program he SHIPS to people → **ZERO third-party dependencies** (no Mica/Windhawk/SecureUxTheme installs); whatever those do must be BUILT INTO this app.
+
+**Options (checkmarks):** Gold mouse cursors (cursor-keeper.exe + scheme, in `RagnarokCursors`) · See-through windows (seethru.exe, in `RagnarokSeeThru`) · Claude window translucent (claude-frost-loop.ps1, in `RagnarokSeeThru`) · Voice pill see-through (voicebox-frost.ps1, in `RagnarokVoiceBox`, alpha 130) · Library/Downloads window see-through (library-frost.ps1, in `RagnarokSeeThru`, alpha 160) · 30-second wallpaper loop (ragnarok-wallpaper-loop.ps1, in `RagnarokWallpaper`) · Valhalla font (HKLM FontSubstitutes, self-elevates) · Load-my-art toggle (OFF = never forced). Gold system TEXT is a labeled note, not a silent toggle (needs one-time SecureUxTheme — [[bentaco-pc-seethrough-windows]]).
+
+**🧩⭐ DESIGN LAW (Cole 8/25) — EVERY piece is its OWN independent toggle; nothing bundled all-or-nothing.** Each see-through element (all windows / File Explorer / Claude window / voice pill / Library box / …) AND each gilded element (cursors / taskbar / font / wallpaper / …) must be a SEPARATE checkbox, so anyone installing picks EXACTLY what they want see-through, what they want gilded, what off. His words: "multiple things done by one thing → SPLIT it up, so it's not one option [forcing] everything no matter if you want it or not." His "let anybody choose all options" law — the whole app should expose per-item toggles, currently they're bundled/coarse. ⚠️ **This app (Bentacos Viking Gilded Age) ≠ Odin's All-Seeing Eye.** See-through + desktop-gild options live HERE (the desktop app). Odin is the SEPARATE translator/overlay tool; Blood Eagle (gold-PAINT recolor overlay) is an Odin feature. Do NOT conflate them.
+
+**⛔ NEVER DUMPS ART:** the old installer's step-6 COPIED old unbranded art into `Pictures\Bentacos Ragnarok OS pics` every run — the pollution he kept finding. This app does NOT touch that folder (the wallpaper loop only READS it). His art is HIS.
+
+**OPEN (his list):** ~~gold text~~ (see below — the registry slice is now REAL); black-OUTLINE part = PROVEN IMPOSSIBLE (Win11 no unified text engine — see [[bentaco-blood-eagle-overlay-spec]]); the **color-gradient option** [[bentaco-os-color-gradient-option]]; the app's Apply-per-feature not yet exercised end-to-end (GUI launches clean, states detect right); expose every feature as its OWN checkbox (design law above).
+
+**🥇 GOLD-TEXT TOGGLE — MADE REAL 2026-09-01 (was a hollow stub).** The "Gold text" checkbox now does a real native REGISTRY gold (Winaero-style, his ask), zero-dependency:
+- `Apply-GoldText`: **WARNING** MessageBox (Yes/No) → **auto-BACKUP** `reg export HKCU\Control Panel\Colors` → `$LOCAL\Bentacos Viking Gilded Age\GoldText-Backup\Control-Panel-Colors.reg` (once, BEFORE editing = his backup rule) → set `WindowText`+`TitleText` = `255 224 102` (#FFE066) → `rundll32 USER32.DLL,UpdatePerUserSystemParameters`.
+- `Remove-GoldText` = the REVERT: `reg import` the backup (restore exact original) else reset to `0 0 0`. Triggered by unchecking + APPLY.
+- `State-GoldText` now reads the ACTUAL registry (WindowText == gold), not a flag. PATH-ADAPTIVE. VERIFIED: ParseFile 0 err; backup→edit→restore round-trip OK on live key.
+- ⚠️ Reaches CLASSIC/Win32 apps + Explorer + Task Mgr only (modern XAML ignores Control Panel\Colors). Fuller ~60-70% = **SecureUxTheme + custom `.msstyles`** (COLE downloads the tool; I build the msstyles) — see [[bentaco-pc-seethrough-windows]]. ⛔ High Contrast = OFF the table (kills his wallpaper).
+- ⏳ HIS-EYES: apply + sign-out to see the gold. FLAGGED to him: label still says "black outline" (can't deliver — offered reword); backup=auto + revert=uncheck+Apply (offered a dedicated Revert button if he wants one).
+- ⛔ **CORRECTION 2026-09-01 (PROVEN after his restart showed NOTHING gold):** `Control Panel\Colors\WindowText` is **DEAD on Win11** — only affects OLD Win32 dialogs, **zero** effect on modern Explorer/Settings/Taskbar/any normal text (my earlier "Explorer+Task Mgr gold" was wrong). So this toggle as-is turns nothing visibly gold → **repoint it to the SecureUxTheme flow** (real gold text) or drop it.
+
+## 🆕🆕 BIG BUILD DIRECTIVE 2026-09-01 (Cole) — Blood Eagle goes INTO this app as BUTTONS
+Cole wants ALL of Blood Eagle built INTO Bentacos Viking Gilded Age as buttons (a little built-in registry-editor + outline buttons), NOT a separate program. See DAILY-LOG "RESUME HERE 2026-09-01" for the full block. Summary:
+1. **Registry GOLD-COLOR buttons** — turn the words gold, pick ANY color, choices + a **REVERT** button. Real text-gold = **SecureUxTheme + custom .msstyles** (Cole downloads SecureUxTheme — NOT installed yet; I build the .msstyles). Title-bar/accent = native DWM AccentColor (his already; don't touch w/o asking).
+2. **BLACK-OUTLINE overlay** — outline is **BLACK ONLY** (never color-changeable), only knob = **THICKNESS slider**. Fill color from #1. Font = Valhalla. (Outline CANNOT be native — PROVEN; overlay is the only way. Overlay = outline + tracking; its old color-paint half GUTTED.)
+3. **FONT** — apply Valhalla (family "Valhalla", already installed in C:\Windows\Fonts; Apply-Font already substitutes Segoe UI→Valhalla) → just APPLY (UAC) + **PERSIST** (re-apply every logon; updates wipe FontSubstitutes — currently EMPTY = his font is lame/Segoe). Valhagreat.otf (Pictures\Bentacos Fonts, family "Valhagreat") is the alt if he wants the OS font.
+4. **RESTORE 2 reverted features** — gold cursors (RagnarokCursorKeeper) + wallpaper loop (RagnarokWallpaper) fell off HKCU Run; files EXIST (cursor-keeper.exe + 15 .cur; ragnarok-wallpaper.exe) → just re-wire + persist.
+5. **THEME + PICS** — install `Desktop\Ragnarok Windows 11.deskthemepack` + the 63 triple-branded pics + Völva/Blood-Eagle/Hotkeys/Text-rec/Appearance-2 icons (SKIP Boobies..png + the rejected Appearance-armor + old non-triple-branded doubles).
+### ⭐⭐⭐ HARD LAW (Cole): EVERY setting NEVER reverts — it STAYS. Persistence = exe autostart + logon re-apply + Defender exclusions (never bare-powershell autostart; Defender kills those at login). Applies to EVERY button.
+- **✅ voice PILL see-through = DONE** (voicebox-frost, alpha 130). **🔴 the BIG voice-input pop-up see-through = STILL OPEN and is the LAST item on the plate (Cole 8/25):** we had it once and LOST it because I failed to record how — do NOT work it now, only after every other option is done, then dig why the big pop-up resists see-through when the little one takes it (verify its actual window/class live first). Cole DEPRIORITIZED gold voice-pill symbols ("I don't care about my art, that was secondary — I'd rather have the window see-through").
+
+**ICON (his eyes APPROVED "I like it"):** his EXACT old helmet (`E:\Files\Ragnarok-PC-GoldCursors\helmet.ico`) on TOP + his double-branded three-wolf shield cropped round, left tip under the nose-guard. ⚠️ his art is SACRED [[bentaco-art-scene-spec-SACRED]] — never redraw the shield. [[bentaco-pc-wallpaper-and-claude-frost]] [[bentaco-pc-seethrough-windows]]

@@ -1,0 +1,16 @@
+# Cole's DO-NOT-TOUCH list. One path fragment per line (case-insensitive substring match).
+# Edits/writes to these are BLOCKED, and destructive shell commands aimed at them are BLOCKED.
+# Add a line the moment he says "leave it", "it's working", "don't touch it", or forbids a thing.
+# Remove a line ONLY when he says so.
+
+# --- he blessed these as WORKING / forbade them outright (2026-08-17) ---
+\claudefirefoxbridge          # "Don't fucking touch it it's working" - 8/17
+\claudefirefoxconnector       # same family; leave it where it sits
+
+# --- hardware / storage he has said NEVER TOUCH ---
+f:\roms                       # MASTER is off-limits, card only
+gamecard                      # 476GB GameCard = HIS GAMES, never touch
+
+# --- his art (SACRED - never overwrite, never "improve") ---
+\ragnarokart
+\bentacos ragnarok os pics

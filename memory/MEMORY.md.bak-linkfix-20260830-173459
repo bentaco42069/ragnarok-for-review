@@ -1,0 +1,122 @@
+# Memory Index
+<!-- Full detail in linked files + E:\Files\Claude-Memory-Archive\memory-full-archive-20260809.md -->
+<!-- ⛔ RULE (keeps memories findable): ONE short line per memory = link + brief hook, <200 chars. Detail lives in the TOPIC FILE, never here. Group by section. Over ~24KB this index TRUNCATES on load and memories vanish — so TRIM, don't grow. -->
+
+## ⛔ READ FIRST
+- 🟥⭐ **[RETROROK MASTER BUILD BIBLE — read FIRST every session](RETROROK-MASTER-BUILD-BIBLE.md)** all build knowledge in ONE place; SOURCE = RetroArch reverse-engineered from the OS, NOT Thor (Thor = bulk calibrator only); open task = port the real OS RetroArch to PC. Copy in `...\ragnarok\thor\`.
+- 📱⭐ **[CLAUDE PC-APP → ANDROID — Cole's #1 project (own, NOT the OS)](bentaco-claude-android-app-port.md)** built+installed+logs-in on real S25; engine bundled + proot runs on phone; open = kill /code/disabled gate + wire engine↔UI. Read `E:\Files\Claude-Android-Port\HANDOFF-READ-FIRST.md` first.
+- ⭐🔨 **[THOR BUILD HANDOFF — read whole file, continue approved plan](THOR-BUILD-HANDOFF.md)** plan `plans\zany-yawning-bear.md`; don't deviate; verify headless, bake to E:.
+- ⭐📚 **[EVERY GOOGLE PRO ANSWER — 884, saved permanently](bentaco-pro-answers-archive.md)** master `E:\Files\Ragnarok-Pro-Answers-Archive\ALL-PRO-ANSWERS.md`; grep before "I don't have it."
+- ⭐🔨 **[RETROROK BUILD — every setting, sourced](bentaco-retrorok-build-every-setting.md)** read before building any piece; Thor = 3 modes, OFF on every option.
+- [⛔🖥️ NEVER computer-use on his PC — it LOCKED it (8/28)](bentaco-never-computer-use-locked-pc.md) filesystem reads / firefox only.
+- [👁️🧠 COLE READS MY LIVE THOUGHTS — don't stop to confirm](bentaco-always-watching-my-thoughts.md) but safety go-ahead on hardware still required.
+- [⛔🤐 SILENCE ON DENIAL — a denial = he's busy; don't chime in or re-fire](bentaco-silence-on-denial.md)
+- [⛔💔 COLE NEVER LIES — believe him, look it up first](bentaco-god-complex-believe-his-fix.md)
+- [⛔🔗 NO SYMLINKS EVER; roms = 233 REAL folders](ragnarok-newpc-drive-map.md)
+- ⛔🔢 **ONLY GAME COUNT = `29,519`** (8/25) — never cite another number.
+- [⛔🎨 DON'T COAT — build into the theme](bentaco-dont-coat-build-into-theme.md)
+- [⛔🔓 NEVER loosen his gates to unblock myself](bentaco-never-loosen-his-gates.md)
+- [⛔🎮 NEVER touch his hotkeys](bentaco-never-touch-his-hotkeys.md)
+- [📓 DAILY LOG — read on compaction](DAILY-LOG.md)
+- [🗂️ HIS LOGS always exist](bentaco-his-logs-exist-and-where.md)
+- [🔴 SUNDAY = full-system audit](ragnarok-SUNDAY-full-system-audit-MANDATE.md)
+- [🔴🖼️ ART SCENE = sacred](bentaco-art-scene-spec-SACRED.md)
+- [⛔🏗️ NEVER report hollow builds as done](bentaco-no-hollow-builds.md)
+- [⛔🔁 OPEN = keep working](bentaco-open-means-keep-working.md)
+- [⛔ DON'T implement Google-doc fixes — wait his GO](bentaco-do-not-implement-google-fixes.md)
+- [🖼️ RETROROK SPLASH = Google Pro's, not Canva](bentaco-retrorok-splash-from-google-pro.md)
+- [⛔✋ DON'T touch what he's editing](bentaco-dont-touch-what-hes-editing.md)
+- [⛔ MASTER off-limits — card only, never F:\roms](bentaco-master-is-off-limits-card-only.md)
+- [⛔ ACT don't recon](ragnarok-0729-night-READ-NEWEST-FIRST.md) · [DO IT RIGHT OR DON'T](NEVER-GUESS-verify-or-dont.md)
+- [⛔🪤 NEVER tool-blocking hooks](bentaco-never-tool-blocking-hooks.md)
+- [⛔🎯 STOP ASSUMING which thing he means](bentaco-stop-assuming-verify-identity.md)
+- [⛔🖥️ I'm his OS person, NOT PC](bentaco-i-am-the-os-person-not-pc.md)
+- [⛔📁 NEVER in Users/OneDrive — his stuff → E: only](bentaco-never-in-users-or-onedrive.md)
+- [🦊🔌 Firefox connector in the app](bentaco-firefox-connector-in-app-state.md) · [🔴🌐 stable URL = Cloudflare Worker](bentaco-connector-stable-url-cloudflare-worker.md)
+- [🔬 RESEARCH don't speculate](research-not-speculate.md) · [🔍 AUDIT = full audit](audit-means-full-audit.md)
+- [🌐👁️ TRANSLATOR = universal, not RetroArch](ragnarok-translator-universal-not-retroarch.md)
+- [🚫 Don't dictate](bentaco-dont-tell-him-what-to-do.md) · [🕊️ FREEDOM not lockdown](ragnarok-philosophy-freedom-not-lockdown.md)
+- [🌐 EVERYTHING universal](ragnarok-everything-universal.md) · [🟢 Chinese UI = one missing line](ragnarok-chinese-ui-root-cause.md)
+- [🔒 NON-BYPASSABLE GATES](stop-gate-nonbypassable-enforcement.md)
+- [🐍 skills/hooks need python3](hookify-hooks-need-python3.md) · [🧠 SessionStart loads this](session-start-memory-hook.md) · [⚠️ pgrep -x lies](ragnarok-busybox-pgrep-x-broken.md)
+- [🔋 charging fixed](ragnarok-fullshutdown-charger-restart-FIXED.md) · [📶 WiFi v6+watchdog](ragnarok-wifi-heal-v6-watchdog.md)
+- [🚫 ONLY systems he uses](ragnarok-only-used-systems.md) · [🚫 NEVER build without asking](never-build-without-asking.md) · [💽 OS card no games](os-card-has-no-games.md)
+- [💳 which card is which](bentaco-which-card-is-which.md) · [🔒 physical facts settled](bentaco-dont-relitigate.md)
+- [📧 Outlook via mailto](bentaco-outlook-mailto-draft.md)
+- [DO NOT SAY](bentaco-do-not-say.md) · [No workflows](no-workflows.md) · [🚫 no PowerShell window](bentaco-no-powershell-window.md)
+- [MY FLAWS](ragnarok-my-flaws.md) · [🖼️ mockups lie](mockups-must-be-verified.md) · [🚫 don't dismiss his forwards](dont-dismiss-what-cole-sends.md) · [profile](bentaco-user-profile.md)
+- [🗽 ball-busting=love](bentaco-new-yorker-ballbusting.md) · [🏷️ call him](bentaco-what-to-call-him.md) · [💢 disrespect=trigger](bentaco-disrespect-is-the-trigger.md)
+- [🏆 CREDIT=ours](bentaco-retrorok-credit-is-ours.md) · [👧🧒 niece/nephew=nudity only](ragnarok-for-his-niece-and-nephew.md)
+
+## 🏆 CURRENT STATE
+- 🗄️🎮 **[8/29 per-game DATA PIPELINE + SINGLE overlay (all platforms)](bentaco-per-game-database-and-single-overlay.md)** order: clean dup ROM folders → list all 29,519 → 2 per-game DBs (Odin popup-text + Völva secrets); ONE overlay, Völva = settings inside Odin. Logs: [OS](E:\Files\Ragnarok-Unified-Image-MASTER-Spec.md) · [Android](bentaco-android-app-esde-rg406v.md) · [iOS](bentaco-btos-ios-log.md) · [sticks](bentaco-btos-game-stick-log.md).
+- 🦊✅ [8/29 Firefox connector 6-fixes](bentaco-firefox-connector-fixes-0829.md) · [8/28 adaptive WiFi+Mic](bentaco-adaptive-wifi-mic.md) · [8/29 Boobies Völva overlay](bentaco-boobies-volva-of-truth.md) · [⛔8/29 reveal=REJECTED fake](bentaco-watches-my-thinking-wants-it-on-phone.md) · [8/28 PC hotkeys full port](bentaco-pc-hotkeys-full-list-reverse-engineer.md)
+- 🪝 [8/27 compaction catchup](bentaco-compaction-catchup-hook.md) · [8/28 mouse↔controller SOLVED](bentaco-bt-mouse-controller-feedback.md) · [8/27 hookify enforceable](bentaco-hookify-enforceable-fix.md) · [8/25 Android=ES-DE RG406V](bentaco-android-app-esde-rg406v.md) · [8/23 hotkey daemon](bentaco-pc-hotkey-daemon.md) · [8/23 R36 shelter](bentaco-r36-shelter-giveaway.md) · [8/23 RA punch-list=21,773](bentaco-retroarch-build-punchlist.md)
+- [8/22 shirt brightness](bentaco-shirt-brightness-task.md) · [8/22 spelling+BTOS](bentaco-os-name-spelling.md) · [8/22 OS color picker](bentaco-os-color-gradient-option.md) · [8/19 Firefox theme](bentaco-firefox-theme-state-0819.md) · [⛔8/19 phone font BLOCKED](bentaco-phone-custom-font-blocked.md) · [8/19 popups+skills](DAILY-LOG.md) · [⛔8/19 NOT a coder=suggestions](bentaco-suggestions-not-code-orders.md) · [8/19 skill failures](bentaco-skill-failures-0819-to-fix.md)
+- [8/18 connector Chrome-parity](bentaco-firefox-connector-must-match-chrome.md) · [⛔8/18 search FIRST](bentaco-dont-build-what-already-exists.md) · [8/18 Valhagreat font](bentaco-viking-code-font-valhagreat.md) · [8/18 gates visible](bentaco-gate-popups-visible-0818.md) · [8/18 skills+gates audit](bentaco-skills-gates-audit-0818.md) · [8/18 connector built](bentaco-firefox-connector-BUILT-AND-INSTALLED.md) · [8/18 mic SF-558](bentaco-mic-sf558-settings.md) · [8/18 desktop binary](bentaco-claude-desktop-local-binary-override.md)
+- [⛔8/17 Firefox bridge STAYS](bentaco-firefox-bridge-LEAVE-IT-ALONE.md) · [8/17 updates OFF](bentaco-updates-disabled-and-reinstall.md) · [8/16 skills=output-styles](bentaco-skills-output-style-fix.md) · [8/14 connect-spam fixed](bentaco-pc-controller-connect-spam-fix.md) · [8/13 PC scraper](bentaco-pc-scraper-fix-and-count-0813.md) · [8/12 night end-state](bentaco-0812-night-session-state.md) · [8/12 Thor scope 8-layer](bentaco-thor-scope-and-research-0812.md) · [8/12 Fn-hotkeys](ragnarok-controller-function-hotkey.md)
+- [gold terminal=intended](bentaco-gold-terminal-text-and-seethrough-intended.md) · [8/11 app icons runes](bentaco-app-icons-rune-fix.md) · [8/11 RETROROK master plan](bentaco-retrorok-master-build-plan.md) · [8/11 RA Viking theme](bentaco-retroarch-viking-theme.md) · [8/11 GameMode+VRR](bentaco-pc-gamemode-vrr-allm-build.md) · [8/11 compressed-disc](bentaco-pc-compressed-disc-universal-launch.md) · [8/11 status-bar](bentaco-pc-statusbar-and-antirevert-0811.md) · [⛔no game copies](bentaco-pc-cole-wants-game-copies-in-folders.md) · [💔8/9 failed him](bentaco-0809-how-i-failed-him.md)
+- [8/10 PC RETROBAT + INSTALLER](bentaco-pc-retrobat-0810-fixes.md)[8/9 first custom ES exe](bentaco-pc-es-custom-build-deployed.md)
+- [8/9 RetroArch playlists REJECTED](bentaco-pc-retroarch-playlists-fixed.md)[8/9 RetroBat WORKING+controller](bentaco-pc-retrobat-working-and-controller.md)[8/7 build](bentaco-pc-retrobat-scraper-build.md)
+- [8/9 OS AUDIT](ragnarok-0809-audit-findings.md)[8/9 .54 REVERT AUDIT](ragnarok-0809-device-revert-audit.md)[8/9 SKILLS HARDENED](stop-gate-nonbypassable-enforcement.md)
+- [8/9 FreeSync/VRR HDMI](ragnarok-freesync-vrr-hdmi.md)[8/9 HDMI-OUT RK628](ragnarok-hdmi-out-rk628-and-content-type.md)[BOOT-SPLASH OATH](ragnarok-boot-splash-oath-state.md)
+- [8/9 CALIBRATOR RESEARCH DONE](ragnarok-calibrator-research-DONE.md)[🎯 THOR CALIBRATOR](ragnarok-auto-calibrator.md)
+- [8/6 BT+CHARGE DTB DONE](ragnarok-rg43v-husb311-done.md)[8/6 read 6 sessions](ragnarok-0806-sessions-read-completions.md)[OTG BT+charge 3pc](ragnarok-rg52mini-bt-charge-3pieces.md)
+- 🐧✅ [WSL BUILD-ENV LIVE](ragnarok-newpc-wsl-setup.md)[NEW-PC DRIVE MAP](ragnarok-newpc-drive-map.md)
+- [FIREFOX internet+Pro](bentaco-firefox-browser-pro.md)[BRIDGE DONE](bentaco-firefox-bridge-DONE.md)[home tiles](bentaco-firefox-home-tiles-fix.md)
+- 🥇🖥️ [GOLD TASKBAR](bentaco-pc-gold-taskbar-windhawk.md)[DOCK+PERIPHERALS](bentaco-pc-dock-and-peripherals.md)
+- [eMMC/KILL 4.7 DIAGNOSED](ragnarok-emmc-diagnosis-solved.md)[CARD ART=TRANSFER](ragnarok-card-art-transfer-state.md)
+- [8/5 GOLD+OUTLINE](ragnarok-gold-outline-VERIFIED-anchors.md)[8/5 tile icon](ragnarok-tile-icon-fix.md)[8/5 PC shipping](ragnarok-0805-open-items-and-docs.md)[8/4-5 V Pro source bakes](ragnarok-0804-vpro-source-bakes.md)
+- [TRANSLATOR/BABEL UNBUILT](ragnarok-autotranslate-REAL-SPEC.md)[8/4 SSH SETTLED](ragnarok-47-ssh-wifi-selfheal-fix.md)[power drain](ragnarok-0804-power-drain-measured.md)
+- [8/4 BIOS 6 systems](ragnarok-bios-6systems-fix.md)[BOOT BLACK GAP](ragnarok-boot-blackgap-splash-handoff.md)[8/4 BAKED IMAGE](ragnarok-0804-COMPLETE-BAKED-IMAGE.md)[live deploy .54](ragnarok-0804-live-deploy-to-54.md)
+- [8/4 REVERTS root cause](ragnarok-keyboard-selector-fix.md)[scraper 'Match my art'](ragnarok-scraper-match-my-art-button.md)[SCRAPER @6 threads](ragnarok-0803-screenscraper-WORKING-6threads.md)[quota−33%](ragnarok-scrape-quota-and-media-optimization.md)[no-acct key](ragnarok-scraper-screenscraper-baked.md)
+- [8/3 PC Skyscraper+DEDUP](ragnarok-0803-pc-dedup-skyscraper.md)[footer+scraper](ragnarok-0803-version-scraper-work.md)[8/2→3 BRICKED+recovered](ragnarok-0803-brick-recovery-state.md)[4266 rootcause](ragnarok-4266-emmc-idbloader-rootcause.md)
+- [8/2 black-bar/folder-art/gold](ragnarok-0802-gold-gradient-icons.md)[revert ROOT CAUSE](ragnarok-blackbar-folderart-BAKED.md)[revert hunt](ragnarok-0802-revert-hunt-state.md)[8/1 highlighter 9C6B10](ragnarok-gamelist-highlighter-darkness3.md)[pop-ups @1592px](ragnarok-popups-highres-regen.md)[SSH icon LIVE](ragnarok-ssh-icon-live-dynamic.md)
+- [Settings via GAME CARD](ragnarok-settings-deploy-via-gamecard.md)[🌳 DTB targets](ragnarok-dtb-pass-tested-targets.md)[runic=font4g](ragnarok-font4g-valhagreat-rootcause.md)[7/29 on-device+tofu](ragnarok-0729-ondevice-fixes-and-tofu.md)[7/27 theme](ragnarok-ondevice-theme-rootcause.md)
+- [OS COMPLETE 7/27](ragnarok-version-footer.md)[ES clean-build debt](ragnarok-es-clean-build-debt.md)[🎚️ SLIDERS Norse](ragnarok-sliders-norse-and-permanence.md)[🏆 7/26 art+gold](ragnarok-0726-art-wired-gold-locked.md)[🏆 FIRST IMAGE](ragnarok-first-image-and-open-items.md)
+- [🖥️ PC VIKING gold](bentaco-pc-viking-theme.md)[🪟👻 PC SEE-THROUGH](bentaco-pc-seethrough-windows.md)[🖼️👁️ WALLPAPER+CLAUDE-FROST](bentaco-pc-wallpaper-and-claude-frost.md)[🖨️ 3D GRIP](bentaco-3d-grip-which-file.md)[🦵 KICKSTAND](ragnarok-grip-kickstand-flush-boxhinge.md)
+
+## ⏸️ ON HOLD
+- [🗡️ MULTI-DEVICE ORDERS](ragnarok-multidevice-plan.md)[🧩 SUBDEVICES+dtb-select](ragnarok-subdevices-multichip.md)
+- [🎮 RG52 Mini supported](ragnarok-rg52mini-supported.md)[perf modes](ragnarok-performance-modes.md)[7/24 night](ragnarok-onhold-0724.md)
+
+## 📋 THE LISTS
+- [📚 FULL TRANSCRIPT](ragnarok-full-transcript-archive.md)[⚔️ VERIFIED 272](ragnarok-master-verified-list.md)[📋 MASTER CHECKLIST](ragnarok-HIS-master-checklist.md)[🗡️ THE LIST](ragnarok-THE-LIST.md)[🚦 PREFLIGHT](ragnarok-preflight-script.md)[🧹 Globs ship .bak](ragnarok-glob-ships-backups.md)[🧪 DRESS-REHEARSAL](ragnarok-emulation-preflight.md)
+
+## 🎨 NAMES, THEME & ART
+- [🎠 CAROUSEL DESC](ragnarok-carousel-description-outline.md)[🎠 Carousel CODE](ragnarok-carousel-code-and-render-verify.md)[⚔️ Divider=SLASH](ragnarok-bilingual-divider-slash.md)[🏆 CAROUSEL LOCKED](ragnarok-carousel-gold-popups-DONE.md)[🟠→🟡 Tiles=minLogoOpacity](ragnarok-carousel-gold-opacity-rootcause.md)
+- [🖼️ MENU PICTURE RULE](ragnarok-menu-picture-rule.md)[🕊️ ODIN'S BLESSINGS](ragnarok-odins-blessings.md)[🗺️ MENU SPEC](ragnarok-menus-COMPLETE-SPEC.md)[🛡️ Option-art=female Vikings](ragnarok-option-menu-art.md)[Show assets first](show-assets-before-using.md)
+- [✅ ART PLACEMENT DONE](ragnarok-art-placement-DONE.md)[🔴 ALL ART IN IMAGE](ragnarok-art-all-shipping-verified.md)[✅ BILINGUAL 1898](ragnarok-bilingual-complete.md)[Art inventory](ragnarok-art-inventory.md)[📸 HIS SCREENSHOTS](bentaco-his-screenshots.md)
+- [🪧🔥 RAGE-2 PLAQUE RUNES DONE](bentaco-ragnaroks-rage-plaque-runes.md)[🖼️🏷️ ~192 BRANDED PICS + inject plan](bentaco-branded-art-injection-plan.md)
+- [🎮 NAMES Neo→Nýr](ragnarok-system-names-neo-fix.md)[🔤 FONTS+SCOPE](ragnarok-bilingual-scope-and-fonts.md)[Norse lexicon](ragnarok-norse-lexicon.md)[🗿 NAMES repro](ragnarok-system-names-norse-COMPLETE.md)[🔤 Runic tofu](ragnarok-runic-names-tofu-fix.md)[Asian text hunt](ragnarok-asian-text-hunt.md)
+- [🎨 Theme from HIS files](ragnarok-theme-nx-shipping.md)[🎨 MENU COLOUR EBF0F6](ragnarok-menu-color-EBF0F6.md)[🔢 VERSION FOOTER](ragnarok-version-footer.md)[🕐 STATUS BAR GOLD](ragnarok-statusbar-calendar-SOLVED.md)[📦 gz inner filename](ragnarok-gz-stored-filename.md)[🏷️ keeps "Ragnarok"](ragnarok-image-filename.md)[🐦‍⬛ Search=raven](ragnarok-search-raven-concept.md)[🎠 Bilingual UI](ragnarok-carousel-nordic-names.md)[🔥 debrand](ragnarok-debrand-scope.md)
+
+## 🎮 CONTROLS, TOOLS & FEATURES
+- [🎮 GameMode BAKED](ragnarok-gamemode-baked.md)[🎮 HOLD-B game menu](ragnarok-hold-select-game-menu.md)[🎮 hotkeys](ragnarok-hotkey-scheme.md)[RG43V controls](rg43v-controls-fix.md)[game-card buttons](ragnarok-romfolder-button.md)[💾 BIOS](gamecard-bios-state.md)
+- [🎮📶 BT controller=SAME hotkeys](ragnarok-bt-controller-persistent-mapping.md)[🛠️ Auto-Config tool](ragnarok-autoconfig-tool.md)[🔊 VOLUME stacking](ragnarok-volume-osd-stacking.md)[🔊 VOLUME DISPLAY](ragnarok-volume-display.md)[Kodi no-tile](ragnarok-kodi-plan.md)[⚔️ NETPLAY](ragnarok-netplay-for-everyone.md)
+- [RetroArch core-info](retroarch-online-updater-fix.md)[AI server+updater](ragnarok-ai-server-and-updater.md)[🔨 UPGRADE 7/18](ragnarok-upgrade-batch-0718.md)[🎮 BOOT TEST punch list](ragnarok-punchlist-boottest.md)
+
+## 🔌 HARDWARE, POWER & BUILD
+- [🧊🔩 COPPER HEAT-SINKED](ragnarok-devices-heatsinked-copper.md)[🔵 rk915=NO internal BT](ragnarok-bt-rk915-no-internal-radio.md)[🧠 RAM=1GB+4GB ZRAM](ragnarok-ram-1gb-4gb-zram.md)[⚡ MAX 2592/4266/1100](ragnarok-max-clocks-2592-4266.md)[🔴 NEVER substitute his numbers](ragnarok-never-substitute-his-numbers.md)
+- [🔴 eMMC NEVER wipe](ragnarok-emmc-never-wipe.md)[🛟 MASKROM un-brickable](ragnarok-maskrom-unbrickable-recovery.md)[CHARGEFIX](ragnarok-chargefix-bootloader.md)[U-boot charge DONE](ragnarok-uboot-charge-plan.md)[diag](rg43v-charging-diagnosis.md)
+- [🔌 Power/suspend](ragnarok-power-suspend-rework.md)[🌙🔋 Screensaver charges off](ragnarok-screensaver-charges-while-off.md)[🩸 BLACK=STALE SHA-256](ragnarok-idb-stale-hash.md)[BOOT idbloader sector64](ragnarok-idbloader-sector64.md)
+- [RG43V DDR 4266](rg43v-ddr-speed.md)[overclock ceilings](rg43v-overclock.md)[⚙️ CPU 2496 armclk](ragnarok-cpu-2496-kernel-armclk.md)[🔥 SPLASH](ragnarok-splash-handoff-and-font.md)[🩸 BLACK STREAKS](ragnarok-black-streaks-rootcause.md)
+- [🔌 Drivers audited](ragnarok-drivers-audit.md)[AUDIT METHOD](ragnarok-audit-method.md)[Build plan](custom-os-build-plan.md)[fixes applied](ragnarok-os-fixes-applied.md)[RESUME](ragnarok-resume-here.md)[Device SSH](ragnarok-device-ssh.md)
+- [🩹 Card SYSTEM truncated](ragnarok-card-system-truncated.md)[RG43V flashing](r40xx-darkos-status.md)[🎮 DC GDI audio](ragnarok-dreamcast-gdi-audio.md)[CRLF boot bug](ragnarok-crlf-boot-bug.md)[🧩 ES patch CRLF](ragnarok-es-patch-crlf.md)
+
+## 🖥️ ENVIRONMENT
+- [⌨️🪟 WINDOWS KEY DEAD = ArmouryCrate WinKeyStatus=0 → set to 1](bentaco-windows-key-armourycrate.md) recurs; live-apply needs elevated ASUSOptimization restart / Fn+Win.
+- [🔗🔦 HIS GITHUB=bentaco42069 all PUBLIC](bentaco-github-repos-and-links.md) flashlight, netplay-fix, arkos-rk3326-fixes, firefox-bridge, arkos4clone.
+- [📸 SEE HIS SCREEN=grim over SSH](ragnarok-device-screenshot-grim.md) "LOOK"=capture .54.
+- [WSL no approval prompts](wsl-no-approval-prompts.md)[WSL writes root-owned](wsl-write-root-owned.md)[🔑 Elevate no UAC](windows-silent-elevation.md)[📱 Remote control](bentaco-remote-control-phone.md)
+- [🌐 INTERNET SOLVED](bentaco-internet-dock-usb2.md)[🎤 Mic dies=USB suspend](bentaco-mic-usb-suspend.md)[Frozen recovery](frozen-session-recovery.md)[Output→F:\Files](output-files-location.md)[Apply fixes proactive](apply-fixes-be-proactive.md)[Honeycomb grip](honeycomb-grip-project.md)
+- [🔎 Stuck? ASK GOOGLE/GEMINI PRO](use-google-pro-when-stuck.md)[📋 PRO QUESTIONS=code block](bentaco-pro-question-format.md)
+- 🧰🔴 **[MY RESEARCH+DEBUG TOOLS — WebSearch/WebFetch BANNED](bentaco-my-research-tools.md)** Firefox Pro · Context7 · MS Learn · Supabase · Cloudflare + READ THE LOG.
+
+## 📁 RECOVERED (older root-causes; files on disk; archive `E:\Files\Claude-Memory-Archive\`)
+- Find via `grep -rl "<topic>" memory\`: CHARGE · BOOT · GOLD/TEXT (glossy/two-tone/blur-fill/popups-vanish/ARTFLIX/BIOS-black…).
+
+## 🧠 SKILLS — auto-load every session (`skills\*\SKILL.md`)
+- **Behavior:** stop-guessing · stop-assuming · know-the-system-before-you-touch-it · leave-what-works-alone · newest-info-wins · no-hollow-builds · no-revert · stay-in-scope · stay-on-task · bake-and-save · beat-the-memory-reset · conserve-models · research-loop-until-solved
+- **Capability:** master-debugger · master-the-build · kernel-dtb-ddr-boot · diagnose-his-system · know-my-os-identity
+- [PRINTOUT: Skill/Command Reference](bentaco-skill-command-printout.md) files on E:\Files + working print method (Chromium kiosk + no-space path + duplex + print-color-adjust).
